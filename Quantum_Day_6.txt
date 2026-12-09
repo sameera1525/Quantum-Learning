@@ -1,0 +1,248 @@
+Experiment1:
+//Quantum single qubit gates working
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+h q[0]; //creates superposition.
+c[0] = measure q[0];
+
+Experiment2:
+//Quantum single qubit gates working
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+x q[0]; //flips 0 ---> 1.
+c = measure q;
+
+Experiment3:
+//Quantum single qubit gates working
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+z q[0]; //used to change the phase
+c = measure q;
+
+Experiment4:
+//Quantum single qubit gates working
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+x q[0]; //used to flip 0 ---> 1
+z q[0]; //used to change the phase
+c = measure q;
+
+Experiment5:
+//Quantum single qubit gates working
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+h q[0]; //probability stays between 0(50%) and 1(50%),superposition state.
+
+Experiment6:
+//Quantum single qubit gates working
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+y q[0]; //flips 0 ---> 1, phase angle changes.
+c = measure q;
+
+Experiment7:
+//Quantum single qubit gates working
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+h q[0];
+h q[0]; //undo operation is happening because of applying 2 hadamard gates so the qubits comes to it's original state 0.
+c = measure q;
+
+Experiment8:
+//Quantum single qubit gates working
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+h q[0];
+z q[0];
+h q[0]; //bit flips but phase remains same when we add z gate between two Hadamard gates.
+c = measure q;
+
+Experement9:
+//Quantum single qubit gates working
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+h q[0];
+s q[0];
+h q[0]; //
+//c = measure q;
+
+Experement10:
+//Quantum single qubit gates working
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+h q[0];
+t q[0];
+h q[0]; // here t is used to rotate 45degrees phase angle.
+//c = measure q;
+
+Experement11:
+// A qubit gates that gives probability 0 with 75% and 1 with 25%.
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+ry(pi/3) q[0]; //ry(theta) tilts the qubit by any choosen angle.
+//c = measure q;
+
+Experement12:
+// Creating an equal blend using a rotation instead of H..
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+ry(pi/2) q[0]; 
+//c = measure q;
+
+Experement13:
+// Flipping a qubit from 0 to 1 using a rotation gate
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+ry(pi) q[0];
+//c = measure q;
+
+Experement14:
+// Apply rx(pi/2) to braket zero => phase angle of 1 changes to 90degrees, simply 1 becomes -1
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+rx(pi/2) q[0];
+//c = measure q;
+
+Experement15:
+// Apply rz to braket zero
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+rz(pi) q[0];//It turns around the vertical axis
+//c = measure q;
+
+Experement16:
+// Make two independent fair coins?
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[2] q;
+bit[2] c;
+h q[0];
+h q[1];
+//c = measure q;
+
+Experement17:
+// Set the control to 1 and apply CNOT. What is the target?
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[2] q;
+bit[2] c;
+x q[0];//x q[0] or ry(pi) q[0]--> these two performs same operation.
+cx q[0],q[1];//CNOT flips the target when the control is 1.
+//c = measure q;
+
+Experement18:
+// Apply CNOT with the control left at 0.What is the target?
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[2] q;
+bit[2] c;
+cx q[0],q[1];//CNOT 
+//c = measure q;
+
+Experement19:
+// Move the 1 from qubit 0 to qubit 1?
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[2] q;
+bit[2] c;
+x q[0];
+swap q[0],q[1];
+//c = measure q;
+
+Experement20:
+// Apply CZ to |11>. 
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[2] q;
+bit[2] c;
+x q[0];
+x q[1];
+cz q[0],q[1]; //used to flip the phase 1 --> -1
+//c = measure q;
+
+Experement21:
+// Create a bell state(entanglement) b/w (|00> + |11>) / sqrt(2).
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[2] q;
+bit[2] c;
+h q[0];
+cx q[0],q[1]; 
+//c = measure q;
+
+Experement22:
+// Create a bell state(entanglement) b/w (|00> - |11>) / sqrt(2).
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[2] q;
+bit[2] c;
+x q[0];
+h q[0];
+cx q[0],q[1]; 
+//c = measure q;
+
+Experement23:
+// Create a bell pair and then entangle it back to |00>
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[2] q;
+bit[2] c;
+cx q[0],q[1]; 
+h q[0];
+//c = measure q;
+
+Experement24:
+// Entangle 3 qubits so they are all 0 or all 1
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[4] q;
+bit[4] c;
+h q[0];
+cx q[0], q[1]; 
+cx q[0], q[2];
+cx q[0], q[3];
+//c = measure q;
+
+Experement25:
+// uniform superposition of 3 qubits.
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[3] q;
+bit[3] c;
+
+h q[0];
+h q[1];
+h q[2];
+
+//c = measure q;
